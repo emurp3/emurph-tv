@@ -42,17 +42,6 @@ jobs:
       - name: Apply EMurph dashboard and IPTV integration
         run: python3 clubtivi_overlay/scripts/apply_emurph_overlay.py clubtivi-src clubtivi_overlay/staged/clubtivi
 
-      - name: Set up Java 21 (Gradle 8.14 compatible)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Point Flutter/Gradle at Java 21
-        run: |
-          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
-          flutter config --jdk-dir "$JAVA_HOME"
-
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
