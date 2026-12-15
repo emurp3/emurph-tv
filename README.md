@@ -20,9 +20,11 @@ The first build includes:
 
 GitHub Actions automatically creates a debug APK after every push to `main` and validates pull requests.
 
-Open **Actions → Build EMurph TV APK → latest run → Artifacts** and download `EMurph-TV-debug`.
+Open **Actions → Build EMurph TV APK → latest run → Artifacts** and download the artifact `EMurph-TV-backend-test`.
 
-The generated `EMurph-TV-nightly.apk` is suitable for sideload testing on Amazon Fire TV devices.
+That artifact contains `EMurph-TV-Test.apk`, the side-by-side Fire TV test build, suitable for sideload testing on Amazon Fire TV devices. Artifacts are kept for 14 days; re-run the build if the latest run is older than that.
+
+Publishing to the download page is manual and gated: see `.github/workflows/publish-pages.yml` (Fire TV visual validation must pass first).
 
 ## Security
 
