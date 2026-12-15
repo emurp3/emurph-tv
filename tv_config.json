@@ -1,0 +1,9 @@
+{
+  "iptv_url": "",
+  "radio_url": "https://radio.emurph.com/stream",
+  "announcement": {
+    "enabled": false,
+    "title": "",
+    "message": ""
+  }
+}
