@@ -24,9 +24,9 @@ public class MainActivity extends Activity {
     private ExoPlayer player;
     private WebView web;
     private String activeProfile = "";
-    private final String defaultRadioUrl = "http://34.26.99.249:8000/emurph";
+    private final String defaultRadioUrl = "https://radio.emurph.com/stream";
     private final String defaultServerUrl = "http://limited-name.com:80";
-    private final String remoteConfigUrl = "http://34.26.99.249:8080/tv_config.json";
+    private final String remoteConfigUrl = "https://raw.githubusercontent.com/emurp3/emurph-tv/main/tv_config.json";
 
     // ── Brush-style logo SVG (inline, no external font needed) ──────────────
     // EMURPH in bold white brush lettering + TV in red with antenna
@@ -661,7 +661,7 @@ public class MainActivity extends Activity {
                     "})()", null);
             }
         });
-        wv.loadUrl("http://34.26.99.249:8080/");
+        wv.loadUrl("https://radio.emurph.com/");
         android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
         frame.addView(wv, new android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
