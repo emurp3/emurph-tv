@@ -1,0 +1,110 @@
+name: Publish EMurph TV APK
+
+# Manual dispatch only, by design.
+#
+# Publishing has been gated on Fire TV visual validation since
+# publish-clubtivi-test.yml was created ("Capture and compare Firestick Home
+# and Add User screenshots before creating a release or Downloader code.").
+# The old workflow_run trigger let this workflow fire automatically after every
+# successful build, bypassing that gate. It also downloaded an artifact that
+# build-apk.yml never uploads (EMurph-TV-debug / EMurph-TV-nightly.apk), so
+# every dispatch failed. Both defects are fixed here:
+#   1. Artifact and file names now match build-apk.yml:
+#      artifact `EMurph-TV-backend-test`, file `EMurph-TV-Test.apk`.
+#   2. No automatic trigger; a typed PUBLISH confirmation is required, and
+#      GitHub Pages is enabled automatically if it is not already on.
+#
+# Before dispatching: confirm Home and Add User screenshots have been captured
+# and compared on a Fire TV device.
+
+on:
+  workflow_dispatch:
+    inputs:
+      approve_publish:
+        description: 'Type PUBLISH to confirm Fire TV visual validation has passed (Home and Add User screenshots captured and compared)'
+        required: true
+        type: string
+      build_run_id:
+        description: 'Optional: Build EMurph TV APK run ID to publish. Leave empty for the latest successful build.'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - name: Require explicit publish approval
+        id: check
+        env:
+          APPROVE: ${{ inputs.approve_publish }}
+        run: |
+          if [ "$APPROVE" != "PUBLISH" ]; then
+            echo "::error::Publishing is gated on Fire TV visual validation. Re-dispatch with approve_publish=PUBLISH once Home and Add User screenshots are captured and compared."
+            exit 1
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download latest successful build APK artifact
+        uses: dawidd6/action-download-artifact@v11
+        with:
+          workflow: build-apk.yml
+          workflow_conclusion: success
+          name: EMurph-TV-backend-test
+          path: public
+          run_id: ${{ inputs.build_run_id }}
+          check_artifacts: true
+
+      - name: Prepare public download site
+        run: |
+          test -f public/EMurph-TV-Test.apk
+          mv public/EMurph-TV-Test.apk public/EMurph-TV.apk
+          echo "sha256: $(sha256sum public/EMurph-TV.apk)"
+          echo "size:   $(du -h public/EMurph-TV.apk)"
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMurph TV Download</title></head>
+          <body style="font-family:Arial,sans-serif;background:#050713;color:white;display:grid;place-items:center;min-height:100vh;margin:0">
+            <main style="text-align:center;max-width:640px;padding:40px">
+              <h1>EMurph TV</h1>
+              <p>Fire TV / Android installation package</p>
+              <p><a href="EMurph-TV.apk" style="display:inline-block;padding:16px 24px;background:linear-gradient(90deg,#1267ff,#ed1944);color:white;text-decoration:none;border-radius:10px;font-weight:bold">Download EMurph TV</a></p>
+            </main>
+          </body>
+          </html>
+          HTML
+
+      - name: Configure Pages (enable if needed)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
