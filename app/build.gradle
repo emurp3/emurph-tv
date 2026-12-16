@@ -17,7 +17,7 @@ def releaseSigning = null
 def envStoreFile = System.getenv("EMURPH_STORE_FILE")
 if (envStoreFile && System.getenv("EMURPH_STORE_PASSWORD") && System.getenv("EMURPH_KEY_ALIAS") && System.getenv("EMURPH_KEY_PASSWORD")) {
     releaseSigning = [
-        storeFile    : file(envStoreFile),
+        storeFile    : new File(envStoreFile).isAbsolute() ? new File(envStoreFile) : rootProject.file(envStoreFile),
         storePassword: System.getenv("EMURPH_STORE_PASSWORD"),
         keyAlias     : System.getenv("EMURPH_KEY_ALIAS"),
         keyPassword  : System.getenv("EMURPH_KEY_PASSWORD")
