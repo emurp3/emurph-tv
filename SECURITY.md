@@ -16,7 +16,7 @@ Earlier versions of `app/build.gradle` contained the release keystore passwords 
 this public repository. On Dec 16, 2026, under Emurph's order:
 
 - A new RSA-4096 release key (`emurphv2`, valid to 2056) was generated; its certificate SHA-256 is
-  `64:68:A0:5E:92:3D:CE:2D:6E:9A:54:61:65:1D:C5:DF:8C:ED:27:7F:A4:AE:B4:66:78:26:E8:C0:3F:85:EA:73`.
+  `5D:3A:AC:CF:7E:EB:50:5C:27:6F:45:58:6A:98:63:67:A3:3E:D1:61:B7:BD:BC:A9:B4:7D:DE:69:6F:84:6A:32`.
 - The old plaintext passwords are retired. The old keystore (`emurph-release.jks`) was never
   committed to this repository; treat any copy of it as compromised and do not sign with it.
 - The plaintext values were removed from `app/build.gradle` and scrubbed from the history of every
