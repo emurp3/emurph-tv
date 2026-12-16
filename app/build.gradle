@@ -2,6 +2,40 @@ plugins {
     id 'com.android.application'
 }
 
+// ---------------------------------------------------------------------------
+// Release signing is supplied at build time, never from this repository.
+// Provide it through environment variables:
+//   EMURPH_STORE_FILE      path to the release keystore (.jks)
+//   EMURPH_STORE_PASSWORD  keystore password
+//   EMURPH_KEY_ALIAS       key alias
+//   EMURPH_KEY_PASSWORD    key password
+// ...or through an untracked keystore.properties file at the repo root with the
+// same keys (storeFile, storePassword, keyAlias, keyPassword).
+// If neither is present the release build is left unsigned so CI stays green.
+// ---------------------------------------------------------------------------
+def releaseSigning = null
+def envStoreFile = System.getenv("EMURPH_STORE_FILE")
+if (envStoreFile && System.getenv("EMURPH_STORE_PASSWORD") && System.getenv("EMURPH_KEY_ALIAS") && System.getenv("EMURPH_KEY_PASSWORD")) {
+    releaseSigning = [
+        storeFile    : file(envStoreFile),
+        storePassword: System.getenv("EMURPH_STORE_PASSWORD"),
+        keyAlias     : System.getenv("EMURPH_KEY_ALIAS"),
+        keyPassword  : System.getenv("EMURPH_KEY_PASSWORD")
+    ]
+} else {
+    def propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) {
+        def props = new Properties()
+        propsFile.withInputStream { props.load(it) }
+        releaseSigning = [
+            storeFile    : rootProject.file(props.storeFile),
+            storePassword: props.storePassword,
+            keyAlias     : props.keyAlias,
+            keyPassword  : props.keyPassword
+        ]
+    }
+}
+
 android {
     namespace 'app.emurph.tv'
     compileSdk 35
@@ -10,17 +44,19 @@ android {
         applicationId 'app.emurph.tv'
         minSdk 23
         targetSdk 35
-        versionCode 170
-        versionName '1.7.0'
+        versionCode 171
+        versionName '1.7.1'
         manifestPlaceholders = [appLabel: 'EMurph TV']
     }
 
     signingConfigs {
-        release {
-            storeFile file("../emurph-release.jks")
-            storePassword "REDACTED-ROTATED-2026-12-16"
-            keyAlias "emurphtv"
-            keyPassword "REDACTED-ROTATED-2026-12-16"
+        if (releaseSigning != null) {
+            release {
+                storeFile releaseSigning.storeFile
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
         }
     }
 
@@ -33,7 +69,9 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            if (releaseSigning != null) {
+                signingConfig signingConfigs.release
+            }
             manifestPlaceholders = [appLabel: 'EMurph TV']
         }
     }

@@ -1,2 +1,14 @@
 clubtivi_overlay/_reconstructed/
 clubtivi_overlay/_tar/
+
+# Signing material - never commit
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# Build outputs
+.gradle/
+/app/build/
+.idea/
+*.iml
