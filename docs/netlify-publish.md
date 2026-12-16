@@ -29,7 +29,7 @@ curl -sL https://emurph-tv-download.netlify.app/EMurph-TV-nightly.apk | sha256su
 
 1. Open <https://app.netlify.com/drop> while logged in to the account that owns `emurph-tv-download`.
 2. Drop a folder (or the ready-made zip) containing `index.html` and `EMurph-TV-nightly.apk`.
-   The prepared bundle is `EMurph-TV-1.7.1-netlify-deploy.zip` (attached to release v1.7.1 notes).
+   The prepared bundle is `EMurph-TV-1.7.1-netlify-deploy.zip` (attached to release v1.7.1 as `EMurph-TV-1.7.1-netlify-deploy.zip`).
 3. Netlify creates a *new* site for drops. Open the existing site `emurph-tv-download` instead:
    **Deploys -> Deploys -> Drag and drop your site output folder here**.
 

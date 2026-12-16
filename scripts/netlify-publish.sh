@@ -17,7 +17,8 @@ SITE="${2:-emurph-tv-download}"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 cp "$APK" "$TMP/EMurph-TV-nightly.apk"
 SUM=$(sha256sum "$TMP/EMurph-TV-nightly.apk" | cut -d' ' -f1)
-VER=$(/opt/android-sdk/build-tools/35.0.0/aapt2 dump badging "$TMP/EMurph-TV-nightly.apk" 2>/dev/null | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 || true)
+AAPT2=$(command -v aapt2 || ls "${ANDROID_HOME:-$HOME/android-sdk}"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1 || true)
+VER=$("$AAPT2" dump badging "$TMP/EMurph-TV-nightly.apk" 2>/dev/null | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1 || true)
 cat > "$TMP/index.html" <<HTML
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMurph TV Download</title><style>body{margin:0;font-family:Arial,sans-serif;background:#050714;color:#fff;display:grid;place-items:center;min-height:100vh}.card{max-width:620px;padding:40px;border:1px solid #26304c;border-radius:22px;background:linear-gradient(145deg,#0b1024,#080a13);box-shadow:0 0 35px rgba(24,92,255,.25)}h1{font-size:42px;margin:0 0 10px}.red{color:#ef3340}.sub{color:#aeb7ce;margin-bottom:28px}.btn{display:inline-block;padding:16px 24px;border-radius:12px;text-decoration:none;color:#fff;font-weight:700;background:linear-gradient(90deg,#1268ff,#d51d3e)}small{display:block;margin-top:20px;color:#8791a9}</style></head><body><main class="card"><h1>EMurph <span class="red">TV</span></h1><p class="sub">EMurph TV ${VER:-1.7.1} for Fire TV / Android TV</p><a class="btn" href="/EMurph-TV-nightly.apk">Download EMurph TV APK</a><small>SHA-256 ${SUM}<br>Only install apps from sources you trust.</small></main></body></html>
 HTML
