@@ -1,0 +1,86 @@
+{
+  "_doc": "EMurph Studios slate for EMurphTV. Served from raw.githubusercontent.com/emurp3/emurph-tv/main/emurph-studios.json. Read by tv_config.json -> studios.slate_url. status values: scheduled | finals_in_qc | ready | live | held. An episode is playable ONLY when status=live and hls_url is non-empty; the app must not show it before that.",
+  "version": "2026-12-18.1",
+  "channel": "EMurph Studios on EMurphTV",
+  "hls_base": "",
+  "series": [
+    {
+      "series_id": "etv-icon",
+      "title": "Icon",
+      "premiere_date": "2027-01-01",
+      "premiere_day": "Friday",
+      "premiere_time_et": "",
+      "producer": "Emurph",
+      "note": "Emurph's own book. Verbatim canon; no writer overwrites it. Same day as the E Murph Radio Friday block carve-out (simulcast owner: Manus) - verify no overlap.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "", "status": "scheduled", "hls_url": "", "runtime_sec": 0, "publish_after": "2027-01-01T00:00:00-05:00"}
+      ]
+    },
+    {
+      "series_id": "etv-second-family",
+      "title": "The Second Family",
+      "premiere_date": "2027-01-02",
+      "premiere_day": "Saturday",
+      "premiere_time_et": "",
+      "producer": "Manus",
+      "note": "EP01 'Until Death Do Us Part' - SB/RM v1.2, 111 render units (107 Wan + 4 MG), runtime 9:09, awaiting Maestro v1.1 script text and owner rulings (Gate A rendering authorization, TSF-AUD-001 Marcus voice, proposed names, final runtime). Gate-0 not run.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "Until Death Do Us Part", "status": "scheduled", "hls_url": "", "runtime_sec": 549, "publish_after": "2027-01-02T00:00:00-05:00"}
+      ]
+    },
+    {
+      "series_id": "etv-revelation",
+      "title": "Revelation",
+      "premiere_date": "2027-01-04",
+      "premiere_day": "Monday",
+      "premiere_time_et": "",
+      "producer": "Maestro (writer)",
+      "note": "Awaiting EP01 script from Maestro.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "", "status": "scheduled", "hls_url": "", "runtime_sec": 0, "publish_after": "2027-01-04T00:00:00-05:00"}
+      ]
+    },
+    {
+      "series_id": "etv-tomorrows-call",
+      "title": "Tomorrow's Call",
+      "premiere_date": "2027-01-05",
+      "premiere_day": "Tuesday",
+      "premiere_time_et": "",
+      "producer": "Dela (series lead)",
+      "note": "Script held in the Band for Dela per order.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "", "status": "scheduled", "hls_url": "", "runtime_sec": 0, "publish_after": "2027-01-05T00:00:00-05:00"}
+      ]
+    },
+    {
+      "series_id": "etv-keeper",
+      "title": "Keeper (My Brother's Keeper)",
+      "premiere_date": "2027-01-06",
+      "premiere_day": "Wednesday",
+      "premiere_time_et": "",
+      "producer": "Vega",
+      "note": "Maestro's standing priority series. Awaiting EP01 script.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "", "status": "scheduled", "hls_url": "", "runtime_sec": 0, "publish_after": "2027-01-06T00:00:00-05:00"}
+      ]
+    },
+    {
+      "series_id": "etv-24-hours",
+      "title": "You Have 24 Hours",
+      "premiere_date": "2027-01-07",
+      "premiere_day": "Thursday",
+      "premiere_time_et": "",
+      "producer": "Leo",
+      "note": "Awaiting EP01 script from Maestro.",
+      "status": "scheduled",
+      "episodes": [
+        {"ep": 1, "title": "", "status": "scheduled", "hls_url": "", "runtime_sec": 0, "publish_after": "2027-01-07T00:00:00-05:00"}
+      ]
+    }
+  ]
+}

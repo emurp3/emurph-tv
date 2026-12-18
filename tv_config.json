@@ -5,5 +5,9 @@
     "enabled": false,
     "title": "",
     "message": ""
+  },
+  "studios": {
+    "enabled": true,
+    "slate_url": "https://raw.githubusercontent.com/emurp3/emurph-tv/main/emurph-studios.json"
   }
 }
